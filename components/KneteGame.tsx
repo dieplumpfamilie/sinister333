@@ -1,10 +1,6 @@
 "use client";
 
-<<<<<<< HEAD
 import { useEffect, useRef, useState } from "react";
-=======
-import { useEffect, useState } from "react";
->>>>>>> fa5a0f9b42c29016373d34a765950ea285ba74ee
 
 type Hammer = { id: string; name: string; bild: string; preis: number; proKlick: number; proSekunde: number };
 type Boost = { id: string; name: string; bild: string; preis: number; faktor: number; sekunden: number };
@@ -12,15 +8,10 @@ type Config = {
   waehrung: string; hammerBild: string;
   level: { name: string; ab: number; bild: string }[];
   haemmer: Hammer[]; boosts: Boost[];
-<<<<<<< HEAD
   musik: string; schlagSound: string;
   huete: { id: string; name: string; bild: string; preis: number }[];
 };
 type Save = { bp: number; gesamt: number; besitz: Record<string, number>; hut?: string };
-=======
-};
-type Save = { bp: number; gesamt: number; besitz: Record<string, number> };
->>>>>>> fa5a0f9b42c29016373d34a765950ea285ba74ee
 
 const KEY = "knete-save";
 
@@ -33,12 +24,9 @@ export default function KneteGame() {
   const [geladen, setGeladen] = useState(false);
   const [fehler, setFehler] = useState(false);
 
-<<<<<<< HEAD
   const musik = useRef<HTMLAudioElement>(null);
   const [musikAn, setMusikAn] = useState(false);
 
-=======
->>>>>>> fa5a0f9b42c29016373d34a765950ea285ba74ee
   useEffect(() => {
     fetch("/knete/config.json", { cache: "no-store" })
       .then((r) => r.json()).then(setCfg).catch(() => setFehler(true));
@@ -85,13 +73,10 @@ export default function KneteGame() {
   return (
     <section className="knete">
       <div className="knete-stage">
-<<<<<<< HEAD
         <audio ref={musik} src={cfg.musik} loop onPlay={() => setMusikAn(true)} onPause={() => setMusikAn(false)} />
         <button className="knete-item" onClick={() => (musikAn ? musik.current?.pause() : musik.current?.play())}>
           <span>{musikAn ? "Musik ausschalten" : "Musik einschalten"}</span>
         </button>
-=======
->>>>>>> fa5a0f9b42c29016373d34a765950ea285ba74ee
         <h2>{zahl(save.bp)} {cfg.waehrung}</h2>
         <p>Level {index + 1}: {level.name} ({zahl(proKlick)} pro Schlag, {zahl(proSek)} pro Sekunde)</p>
         <progress value={next ? save.gesamt - level.ab : 1} max={next ? next.ab - level.ab : 1} />
@@ -107,7 +92,6 @@ export default function KneteGame() {
               n: (hit?.n ?? 0) + 1, plus: proKlick,
             });
             verdiene(proKlick);
-<<<<<<< HEAD
             new Audio(cfg.schlagSound).play().catch(() => {});
           }}
         >
@@ -115,11 +99,6 @@ export default function KneteGame() {
           {cfg.huete.filter((h) => h.id === save.hut).map((h) => (
             <img key={h.id} className="knete-hut" src={h.bild} alt={h.name} />
           ))}
-=======
-          }}
-        >
-          <img key={`k${hit?.n}`} className={hit ? "squash" : ""} src={level.bild} alt={level.name} draggable={false} />
->>>>>>> fa5a0f9b42c29016373d34a765950ea285ba74ee
           {hit && (
             <span key={hit.n} style={{ left: hit.x, top: hit.y }} className="knete-hit">
               <img src={cfg.hammerBild} alt="" />
@@ -138,7 +117,6 @@ export default function KneteGame() {
             <span>{zahl(preis(h))} {cfg.waehrung}</span>
           </button>
         ))}
-<<<<<<< HEAD
         <h3>Hüte</h3>
         {cfg.huete.map((h) => {
           const gekauft = (save.besitz[h.id] ?? 0) > 0;
@@ -157,8 +135,6 @@ export default function KneteGame() {
             </button>
           );
         })}
-=======
->>>>>>> fa5a0f9b42c29016373d34a765950ea285ba74ee
         <h3>Cremes und Pillen</h3>
         {cfg.boosts.map((b) => {
           const rest = Math.ceil(((aktiv[b.id] ?? 0) - now) / 1000);
