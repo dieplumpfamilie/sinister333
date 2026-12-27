@@ -39,4 +39,12 @@
     <href>/shooter</href>
     <cta>FEUER FREI</cta>
   </game>
+  <game>
+    <tag>NEU</tag>
+    <name>Knetkopf Klopper</name>
+    <image>/games/knete-thumb.svg</image>
+    <description>Hau auf den Knetkopf, sammle BP und kauf bessere Hämmer.</description>
+    <href>/knete</href>
+    <cta>KLOPPEN</cta>
+  </game>
 </games>

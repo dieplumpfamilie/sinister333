@@ -1,0 +1,98 @@
+{
+  "titel": "Knetkopf Klopper",
+  "waehrung": "BP",
+  "hammerBild": "/knete/hammer.svg",
+  "level": [
+    {
+      "name": "Frischer Klumpen",
+      "ab": 0,
+      "bild": "/knete/level1.svg"
+    },
+    {
+      "name": "Beulenkopf",
+      "ab": 100,
+      "bild": "/knete/level2.svg"
+    },
+    {
+      "name": "Knautschgesicht",
+      "ab": 750,
+      "bild": "/knete/level3.svg"
+    },
+    {
+      "name": "Matschbirne",
+      "ab": 5000,
+      "bild": "/knete/level4.svg"
+    },
+    {
+      "name": "Goldklumpen",
+      "ab": 30000,
+      "bild": "/knete/level5.svg"
+    }
+  ],
+  "haemmer": [
+    {
+      "id": "gummi",
+      "name": "Gummihammer",
+      "bild": "/knete/gummi.svg",
+      "preis": 15,
+      "proKlick": 1,
+      "proSekunde": 0
+    },
+    {
+      "id": "auto",
+      "name": "Klopf-Roboter",
+      "bild": "/knete/hammer.svg",
+      "preis": 100,
+      "proKlick": 0,
+      "proSekunde": 2
+    },
+    {
+      "id": "gold",
+      "name": "Goldhammer",
+      "bild": "/knete/gold.svg",
+      "preis": 1100,
+      "proKlick": 10,
+      "proSekunde": 10
+    }
+  ],
+  "boosts": [
+    {
+      "id": "creme",
+      "name": "Glanzcreme",
+      "bild": "/knete/creme.svg",
+      "preis": 200,
+      "faktor": 2,
+      "sekunden": 30
+    },
+    {
+      "id": "pille",
+      "name": "Turbopille",
+      "bild": "/knete/pille.svg",
+      "preis": 1500,
+      "faktor": 5,
+      "sekunden": 20
+    }
+  ],
+  "musik": "/knete/music.wav",
+  "schlagSound": "/knete/hit.wav",
+  "huete": [
+    {
+      "id": "hut-party",
+      "name": "Partyhut",
+      "bild": "/knete/partyhut.svg",
+      "preis": 250
+    },
+    {
+      "id": "hut-zylinder",
+      "name": "Zylinder",
+      "bild": "/knete/zylinder.svg",
+      "preis": 2500
+    },
+    {
+      "id": "hut-krone",
+      "name": "Krone",
+      "bild": "/knete/krone.svg",
+      "preis": 20000
+    }
+  ]
+}

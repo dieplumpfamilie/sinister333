@@ -674,3 +674,22 @@ button {
   content: "\2605 ";
   color: var(--gold);
 }
+
+/* Knetkopf Klopper */
+.knete { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 32px; }
+.knete-stage { text-align: center; }
+.knete progress { width: 100%; accent-color: var(--gold); }
+.knete-kopf { position: relative; width: 100%; max-width: 380px; aspect-ratio: 1; padding: 0; background: none; border: 0; touch-action: manipulation; user-select: none; }
+.knete-kopf > img { width: 100%; height: 100%; object-fit: contain; }
+.squash { animation: squash 0.18s ease-out; }
+@keyframes squash { 40% { transform: scale(1.12, 0.82) translateY(8%); } }
+.knete-hit { position: absolute; pointer-events: none; }
+.knete-hit img { position: absolute; width: 90px; left: -30px; top: -60px; transform-origin: 50% 100%; animation: hau 0.35s forwards; }
+.knete-hit b { position: absolute; color: var(--gold-bright); font-size: 24px; animation: hoch 0.7s forwards; }
+@keyframes hau { 0% { transform: rotate(50deg); } 50% { transform: rotate(-35deg); } 100% { transform: rotate(-35deg); opacity: 0; } }
+@keyframes hoch { to { transform: translateY(-60px); opacity: 0; } }
+.knete-item { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; margin-bottom: 8px; padding: 10px; background: var(--bg-dark-2); color: var(--ink); border: 1px solid var(--gold-dim); }
+.knete-item img { width: 40px; height: 40px; }
+.knete-item span:first-of-type { flex: 1; text-align: left; }
+.knete-item:disabled { opacity: 0.45; cursor: default; }
+.knete-kopf > img.knete-hut { position: absolute; width: 50%; height: auto; left: 25%; top: -4%; pointer-events: none; }
