@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Generator: visioncortex VTracer 0.6.4 -->
 <svg version="1.1" xmlns="http://www.w3.org/2000/svg" width="323" height="948">
@@ -1359,3 +1360,6 @@
 <path d="M0 0 C1.26 3.77 0.37 5.37 -1 9 C-1.66 8.01 -2.32 7.02 -3 6 C-2 4 -1 2 0 0 Z " fill="#1C1D1D" transform="translate(67,76)"/>
 <path d="M0 0 C1.43 2.86 0.6 4.93 0 8 C-1.32 8 -2.64 8 -4 8 C-4 7.34 -4 6.68 -4 6 C-3.34 6 -2.68 6 -2 6 C-1.34 4.02 -0.68 2.04 0 0 Z " fill="#262625" transform="translate(182,10)"/>
 </svg>
+=======
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><g fill="#e8c164"><path d="M140 75 L150 20 L180 55 L200 10 L220 55 L250 20 L260 75Z"/><path d="M200 55C300 50 360 125 350 220C365 320 290 370 195 360C95 372 40 310 52 225C35 130 100 60 200 55Z"/></g><circle cx="148" cy="185" r="30" fill="#fff"/><circle cx="148" cy="190" r="11" fill="#222"/><circle cx="252" cy="185" r="30" fill="#fff"/><circle cx="252" cy="190" r="11" fill="#222"/><path d="M135 260 Q200 340 265 260" fill="none" stroke="#3a1a10" stroke-width="12" stroke-linecap="round"/></svg>
+>>>>>>> fa5a0f9b42c29016373d34a765950ea285ba74ee

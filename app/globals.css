@@ -692,4 +692,7 @@ button {
 .knete-item img { width: 40px; height: 40px; }
 .knete-item span:first-of-type { flex: 1; text-align: left; }
 .knete-item:disabled { opacity: 0.45; cursor: default; }
+<<<<<<< HEAD
 .knete-kopf > img.knete-hut { position: absolute; width: 50%; height: auto; left: 25%; top: -4%; pointer-events: none; }
+=======
+>>>>>>> fa5a0f9b42c29016373d34a765950ea285ba74ee

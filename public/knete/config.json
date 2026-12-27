@@ -72,6 +72,7 @@
       "faktor": 5,
       "sekunden": 20
     }
+<<<<<<< HEAD
   ],
   "musik": "/knete/music.wav",
   "schlagSound": "/knete/hit.wav",
@@ -94,5 +95,7 @@
       "bild": "/knete/krone.svg",
       "preis": 20000
     }
+=======
+>>>>>>> fa5a0f9b42c29016373d34a765950ea285ba74ee
   ]
 }
