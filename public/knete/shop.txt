@@ -1,0 +1,11 @@
+# Eine Zeile = ein Item:  Name ; Preis
+Peptide ; 50
+Krebsmedikamente ; 200
+Steoride ; 500
+Theos Fußnägel ; 1488
+Theos Wichse ; 3333
+Theos Organe ; 6669
+Haale Saale Shooter ; 1344
+Claviculars Buch ; 2000
+AI Dropshipping Bot ; 10000
+Looksmaxxing Kurs ; 50000

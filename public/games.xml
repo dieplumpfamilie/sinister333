@@ -40,11 +40,11 @@
     <cta>FEUER FREI</cta>
   </game>
   <game>
-    <tag>NEU</tag>
-    <name>Knetkopf Klopper</name>
+    <tag>ITS OVER</tag>
+    <name>BONESMASH KLICKER</name>
     <image>/games/knete-thumb.svg</image>
-    <description>Hau auf den Knetkopf, sammle BP und kauf bessere Hämmer.</description>
+    <description>Acende mit Bonesmashing und verbessere dein Leben</description>
     <href>/knete</href>
-    <cta>KLOPPEN</cta>
+    <cta>SMASH</cta>
   </game>
 </games>

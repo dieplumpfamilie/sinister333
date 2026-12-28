@@ -1,8 +1,0 @@
-[
-  { "id": "shop-socke", "name": "Eine einzelne Socke", "preis": 50 },
-  { "id": "shop-stein", "name": "Haustier-Stein", "preis": 200 },
-  { "id": "shop-luft", "name": "Glas voll Luft", "preis": 500 },
-  { "id": "shop-ente", "name": "Goldene Gummiente", "preis": 2000 },
-  { "id": "shop-mond", "name": "Ein Stück Mond (vielleicht Käse)", "preis": 10000 },
-  { "id": "shop-nichts", "name": "Absolut gar nichts", "preis": 50000 }
-]

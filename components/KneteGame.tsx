@@ -46,8 +46,14 @@ export default function KneteGame() {
       .then((r) => r.json()).then(setCfg).catch(() => setFehler(true));
     fetch("/knete/forum.json", { cache: "no-store" })
       .then((r) => r.json()).then(setForum).catch(() => {});
-    fetch("/knete/shop.json", { cache: "no-store" })
-      .then((r) => r.json()).then(setShop).catch(() => {});
+    fetch("/knete/shop.txt", { cache: "no-store" })
+      .then((r) => (r.ok ? r.text() : ""))
+      .then((t) => setShop(t.split("\n").map((z) => z.trim()).filter((z) => z && !z.startsWith("#")).map((z) => {
+        const [name, preis] = z.split(";").map((x) => x.trim());
+        // "10.000" und "10000" gehen beide; ohne Preis: 100
+        return { id: "shop:" + name, name, preis: Number(preis?.replace(/\D/g, "")) || 100 };
+      })))
+      .catch(() => {});
     try {
       const s = localStorage.getItem(KEY);
       if (s) setSave(JSON.parse(s));
@@ -85,7 +91,12 @@ export default function KneteGame() {
     if (!text || !forum) return;
     setPosts((p) => [...p, { name: "Du", text, ich: true }]);
     setEingabe("");
-    setTimeout(() => setPosts((p) => [...p, { name: zufall(forum.user), text: zufall(forum.texte) }]), 700 + Math.random() * 1500);
+    // @name: genau diese User antworten, Groß-/Kleinschreibung egal
+    const erwaehnt = (text.toLowerCase().match(/@[\p{L}\p{N}_-]+/gu) ?? []).map((m) => m.slice(1));
+    const gemeint = forum.user.filter((u) => erwaehnt.includes(u.toLowerCase()));
+    (gemeint.length ? gemeint : [zufall(forum.user)]).forEach((name) =>
+      setTimeout(() => setPosts((p) => [...p, { name, text: zufall(forum.texte) }]), 700 + Math.random() * 1500)
+    );
   };
 
   const zahl0 = (n: number) => Math.floor(n).toLocaleString("de-DE");
