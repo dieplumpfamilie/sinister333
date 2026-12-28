@@ -27,6 +27,8 @@ export default function KneteGame() {
   const [eingabe, setEingabe] = useState("");
   const [lautstaerke, setLautstaerke] = useState(0.5);
   const [sicher, setSicher] = useState(false);
+  const [shop, setShop] = useState<{ id: string; name: string; preis: number }[]>([]);
+  const chat = useRef<HTMLDivElement>(null);
 
   const [cfg, setCfg] = useState<Config | null>(null);
   const [save, setSave] = useState<Save>({ bp: 0, gesamt: 0, besitz: {} });
@@ -44,6 +46,8 @@ export default function KneteGame() {
       .then((r) => r.json()).then(setCfg).catch(() => setFehler(true));
     fetch("/knete/forum.json", { cache: "no-store" })
       .then((r) => r.json()).then(setForum).catch(() => {});
+    fetch("/knete/shop.json", { cache: "no-store" })
+      .then((r) => r.json()).then(setShop).catch(() => {});
     try {
       const s = localStorage.getItem(KEY);
       if (s) setSave(JSON.parse(s));
@@ -84,12 +88,35 @@ export default function KneteGame() {
     setTimeout(() => setPosts((p) => [...p, { name: zufall(forum.user), text: zufall(forum.texte) }]), 700 + Math.random() * 1500);
   };
 
+  const zahl0 = (n: number) => Math.floor(n).toLocaleString("de-DE");
+  const kaufeEinmal = (id: string, p: number) =>
+    setSave((s) => s.besitz[id] || s.bp < p ? s : { ...s, bp: s.bp - p, besitz: { ...s.besitz, [id]: 1 } });
+
   const reset = () => {
     setSave({ bp: 0, gesamt: 0, besitz: {} });
     setAktiv({});
     setHit(null);
     setSicher(false);
   };
+
+  useEffect(() => {
+    if (!forum) return;
+    let t: ReturnType<typeof setTimeout>;
+    const plane = () => {
+      // 30 %: nach 5-10 Sekunden, sonst nach 30-60 Sekunden
+      const [min, max] = Math.random() < 0.3 ? [5, 10] : [30, 60];
+      t = setTimeout(() => {
+        setPosts((p) => [...p.slice(-99), { name: zufall(forum.user), text: zufall(forum.texte) }]);
+        plane();
+      }, (min + Math.random() * (max - min)) * 1000);
+    };
+    plane();
+    return () => clearTimeout(t);
+  }, [forum]);
+
+  useEffect(() => {
+    if (chat.current) chat.current.scrollTop = chat.current.scrollHeight;
+  }, [posts, tab]);
 
   if (fehler) return <p>Prüfe die Datei public/knete/config.json.</p>;
   if (!cfg) return <p>Lädt …</p>;
@@ -124,8 +151,8 @@ export default function KneteGame() {
       </div>
 
       {tab === "forum" && (
-        <section className="Looksmaxxing-Forum">
-          <div className="knete-posts" aria-live="polite">
+        <section className="knete-forum">
+          <div ref={chat} className="knete-posts" aria-live="polite">
             {posts.map((p, i) => (
               <p key={i} className={p.ich ? "ich" : ""}><b>{p.name}:</b> {p.text}</p>
             ))}
@@ -136,6 +163,19 @@ export default function KneteGame() {
             onKeyDown={(e) => e.key === "Enter" && sende()}
           />
           <button onClick={sende}>Senden</button>
+
+          <h3>Krimskrams-Laden ({zahl0(save.bp)} {cfg.waehrung})</h3>
+          <div className="knete-shop">
+            {shop.map((i) => {
+              const gekauft = (save.besitz[i.id] ?? 0) > 0;
+              return (
+                <button key={i.id} disabled={gekauft || save.bp < i.preis} onClick={() => kaufeEinmal(i.id, i.preis)}>
+                  <b>{i.name}</b>
+                  <span>{gekauft ? "Gekauft" : `${zahl0(i.preis)} ${cfg.waehrung}`}</span>
+                </button>
+              );
+            })}
+          </div>
         </section>
       )}
 
