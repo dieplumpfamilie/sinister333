@@ -7,7 +7,7 @@ export default function SiteNav() {
       <Link href="/pacman">Pac-Theo</Link>
       <Link href="/flappy">Flappy Theo</Link>
       <Link href="/shooter">Theo Shooter</Link>
-      <Link href="/knete">Knetkopf</Link>
+      <Link href="/knete">Bonesmash Klicker</Link>
     </nav>
   );
 }

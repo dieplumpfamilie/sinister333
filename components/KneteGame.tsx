@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import "./knete-extra.css";
 
 type Hammer = { id: string; name: string; bild: string; preis: number; proKlick: number; proSekunde: number };
 type Boost = { id: string; name: string; bild: string; preis: number; faktor: number; sekunden: number };
@@ -15,7 +16,18 @@ type Save = { bp: number; gesamt: number; besitz: Record<string, number>; hut?: 
 
 const KEY = "knete-save";
 
+type Forum = { user: string[]; texte: string[] };
+type Post = { name: string; text: string; ich?: boolean };
+const zufall = (l: string[]) => l[Math.floor(Math.random() * l.length)];
+
 export default function KneteGame() {
+  const [tab, setTab] = useState<"spiel" | "forum">("spiel");
+  const [forum, setForum] = useState<Forum | null>(null);
+  const [posts, setPosts] = useState<Post[]>([]);
+  const [eingabe, setEingabe] = useState("");
+  const [lautstaerke, setLautstaerke] = useState(0.5);
+  const [sicher, setSicher] = useState(false);
+
   const [cfg, setCfg] = useState<Config | null>(null);
   const [save, setSave] = useState<Save>({ bp: 0, gesamt: 0, besitz: {} });
   const [aktiv, setAktiv] = useState<Record<string, number>>({});
@@ -30,6 +42,8 @@ export default function KneteGame() {
   useEffect(() => {
     fetch("/knete/config.json", { cache: "no-store" })
       .then((r) => r.json()).then(setCfg).catch(() => setFehler(true));
+    fetch("/knete/forum.json", { cache: "no-store" })
+      .then((r) => r.json()).then(setForum).catch(() => {});
     try {
       const s = localStorage.getItem(KEY);
       if (s) setSave(JSON.parse(s));
@@ -58,6 +72,25 @@ export default function KneteGame() {
     return () => clearInterval(t);
   }, [proSek]);
 
+  useEffect(() => {
+    if (musik.current) musik.current.volume = lautstaerke;
+  }, [lautstaerke, cfg]);
+
+  const sende = () => {
+    const text = eingabe.trim();
+    if (!text || !forum) return;
+    setPosts((p) => [...p, { name: "Du", text, ich: true }]);
+    setEingabe("");
+    setTimeout(() => setPosts((p) => [...p, { name: zufall(forum.user), text: zufall(forum.texte) }]), 700 + Math.random() * 1500);
+  };
+
+  const reset = () => {
+    setSave({ bp: 0, gesamt: 0, besitz: {} });
+    setAktiv({});
+    setHit(null);
+    setSicher(false);
+  };
+
   if (fehler) return <p>Prüfe die Datei public/knete/config.json.</p>;
   if (!cfg) return <p>Lädt …</p>;
 
@@ -71,9 +104,43 @@ export default function KneteGame() {
     setSave((s) => s.bp < p ? s : { ...s, bp: s.bp - p, besitz: { ...s.besitz, [id]: (s.besitz[id] ?? 0) + 1 } });
 
   return (
-    <section className="knete">
+    <>
+      <audio ref={musik} src={cfg.musik} loop onPlay={() => setMusikAn(true)} onPause={() => setMusikAn(false)} />
+      <div className="knete-leiste">
+        <button aria-pressed={tab === "spiel"} onClick={() => setTab("spiel")}>Spiel</button>
+        <button aria-pressed={tab === "forum"} onClick={() => setTab("forum")}>Forum</button>
+        <label>
+          Lautstärke
+          <input type="range" min="0" max="1" step="0.05" value={lautstaerke} onChange={(e) => setLautstaerke(Number(e.target.value))} />
+        </label>
+        {sicher ? (
+          <>
+            <button onClick={reset}>Wirklich alles löschen</button>
+            <button onClick={() => setSicher(false)}>Abbrechen</button>
+          </>
+        ) : (
+          <button onClick={() => setSicher(true)}>Reset</button>
+        )}
+      </div>
+
+      {tab === "forum" && (
+        <section className="Looksmaxxing-Forum">
+          <div className="knete-posts" aria-live="polite">
+            {posts.map((p, i) => (
+              <p key={i} className={p.ich ? "ich" : ""}><b>{p.name}:</b> {p.text}</p>
+            ))}
+          </div>
+          <input
+            value={eingabe} maxLength={200} placeholder="Schreib etwas …" aria-label="Nachricht"
+            onChange={(e) => setEingabe(e.target.value)}
+            onKeyDown={(e) => e.key === "Enter" && sende()}
+          />
+          <button onClick={sende}>Senden</button>
+        </section>
+      )}
+
+      <section className="knete" hidden={tab !== "spiel"}>
       <div className="knete-stage">
-        <audio ref={musik} src={cfg.musik} loop onPlay={() => setMusikAn(true)} onPause={() => setMusikAn(false)} />
         <button className="knete-item" onClick={() => (musikAn ? musik.current?.pause() : musik.current?.play())}>
           <span>{musikAn ? "Musik ausschalten" : "Musik einschalten"}</span>
         </button>
@@ -154,6 +221,7 @@ export default function KneteGame() {
           );
         })}
       </div>
-    </section>
+      </section>
+    </>
   );
 }

@@ -1,0 +1,9 @@
+.knete[hidden] { display: none; }
+.knete-leiste { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 20px; }
+.knete-leiste button, .knete-forum button, .knete-forum input { padding: 8px 14px; background: var(--bg-dark-2); color: var(--ink); border: 1px solid var(--gold-dim); }
+.knete-leiste button[aria-pressed="true"] { border-color: var(--gold-bright); color: var(--gold-bright); }
+.knete-leiste label { display: flex; gap: 8px; align-items: center; margin-left: auto; }
+.knete-forum { display: flex; flex-wrap: wrap; gap: 8px; }
+.knete-posts { width: 100%; height: 360px; overflow-y: auto; border: 1px solid var(--gold-dim); padding: 12px; }
+.knete-posts .ich { text-align: right; }
+.knete-forum input { flex: 1; }

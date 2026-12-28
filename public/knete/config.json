@@ -4,35 +4,35 @@
   "hammerBild": "/knete/hammer.svg",
   "level": [
     {
-      "name": "Frischer Klumpen",
+      "name": "sub3",
       "ab": 0,
       "bild": "/knete/level1.svg"
     },
     {
-      "name": "Beulenkopf",
+      "name": "sub5",
       "ab": 100,
       "bild": "/knete/level2.svg"
     },
     {
-      "name": "Knautschgesicht",
-      "ab": 750,
+      "name": "Normie",
+      "ab": 777,
       "bild": "/knete/level3.svg"
     },
     {
-      "name": "Matschbirne",
+      "name": "HTN",
       "ab": 5000,
       "bild": "/knete/level4.svg"
     },
     {
-      "name": "Goldklumpen",
-      "ab": 30000,
+      "name": "Chad",
+      "ab": 33333,
       "bild": "/knete/level5.svg"
     }
   ],
   "haemmer": [
     {
       "id": "gummi",
-      "name": "Gummihammer",
+      "name": "Loserhammer",
       "bild": "/knete/gummi.svg",
       "preis": 15,
       "proKlick": 1,
@@ -40,7 +40,7 @@
     },
     {
       "id": "auto",
-      "name": "Klopf-Roboter",
+      "name": "Auto-Bonesmasher",
       "bild": "/knete/hammer.svg",
       "preis": 100,
       "proKlick": 0,
@@ -48,7 +48,7 @@
     },
     {
       "id": "gold",
-      "name": "Goldhammer",
+      "name": "Acend-Hammer",
       "bild": "/knete/gold.svg",
       "preis": 1100,
       "proKlick": 10,
@@ -58,19 +58,19 @@
   "boosts": [
     {
       "id": "creme",
-      "name": "Glanzcreme",
+      "name": "Ashwagandacreme",
       "bild": "/knete/creme.svg",
-      "preis": 200,
+      "preis": 333,
       "faktor": 2,
-      "sekunden": 30
+      "sekunden": 33
     },
     {
       "id": "pille",
-      "name": "Turbopille",
+      "name": "Peptiden",
       "bild": "/knete/pille.svg",
-      "preis": 1500,
+      "preis": 1488,
       "faktor": 5,
-      "sekunden": 20
+      "sekunden": 22
     }
   ],
   "musik": "/knete/music.wav",
@@ -78,13 +78,13 @@
   "huete": [
     {
       "id": "hut-party",
-      "name": "Partyhut",
+      "name": "I Deserved It",
       "bild": "/knete/partyhut.svg",
-      "preis": 250
+      "preis": 333
     },
     {
       "id": "hut-zylinder",
-      "name": "Zylinder",
+      "name": "Sei schlau wähl Blau",
       "bild": "/knete/zylinder.svg",
       "preis": 2500
     },

@@ -5,7 +5,7 @@ export default function KnetePage() {
   return (
     <main className="shell">
       <header className="site-header">
-        <h1 className="site-title">KNETKOPF <span>KLOPPER</span></h1>
+        <h1 className="site-title">BONESHMASH <span>KLICKER</span></h1>
         <SiteNav />
       </header>
       <KneteGame />
